@@ -173,6 +173,7 @@
     .app-card:nth-child(2) .icon-circle { animation-delay: 0.4s; }
     .app-card:nth-child(3) .icon-circle { animation-delay: 0.8s; }
     .app-card:nth-child(4) .icon-circle { animation-delay: 1.2s; }
+    .app-card:nth-child(5) .icon-circle { animation-delay: 1.6s; }
 
     @keyframes float {
       0%, 100% { transform: translateY(0); }
@@ -330,7 +331,8 @@
  ├── 📁 bingo/      → index.html
  ├── 📁 photohunt/  → index.html
  ├── 📁 odaigame/   → index.html
- └── 📁 oekaki/     → index.html</pre>
+ ├── 📁 oekaki/     → index.html
+ └── 📁 gattai/     → index.html</pre>
       <p>リンク先やタイトルを変えるときは、このファイルの <code>APPS</code> の中身を書き換えてください。</p>
       <button class="close-modal-btn" id="closeGuide" type="button">とじる</button>
     </div>
@@ -342,17 +344,17 @@
     // ==========================================
     const APPS = [
       {
-        title: "しぜんの たからもの ビンゴ",
-        desc: "おそとで たからものを さがして ビンゴを そろえよう！",
-        icon: "🐞",
+        title: "さがそう ビンゴ",
+        desc: "おうち・まち・こうえん！いろんな ばしょで さがして ビンゴ！",
+        icon: "🔍",
         url: "./bingo/index.html",
         bg: "#DCFCE7",
         border: "#4ADE80",
         accent: "#16A34A"
       },
       {
-        title: "どこだ？ おうち フォトハント",
-        desc: "おうちの なかの ものと おなじ しゃしんを とろう！",
+        title: "どこどこ？ フォトハント",
+        desc: "まわりの ばしょや ものと おなじ しゃしんを とろう！",
         icon: "📸",
         url: "./photohunt/index.html",
         bg: "#DBEAFE",
@@ -376,6 +378,15 @@
         bg: "#FEF3C7",
         border: "#FBBF24",
         accent: "#D97706"
+      },
+      {
+        title: "バラバラ がったい！",
+        desc: "かおや からだの パーツを じゅんばんに とって がったい！",
+        icon: "🧩",
+        url: "./gattai/index.html",
+        bg: "#F3E8FF",
+        border: "#C084FC",
+        accent: "#9333EA"
       }
     ];
 

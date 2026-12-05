@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>しぜんの たからものビンゴ</title>
+    <title>さがそうビンゴ</title>
     <style>
         :root {
             --bg-cream: #fcfaf2;
@@ -800,10 +800,10 @@
     <header>
         <div class="header-inner">
             <div class="title-box">
-                <span class="title-icon">🌳</span>
+                <span class="title-icon">🔍</span>
                 <div>
-                    <h1>しぜんの たからものビンゴ</h1>
-                    <p class="subtitle">こうえんで みつけて タップしよう！</p>
+                    <h1>さがそうビンゴ</h1>
+                    <p class="subtitle">いろんな ばしょで みつけて タップしよう！</p>
                 </div>
             </div>
             <div class="header-controls">
@@ -827,10 +827,14 @@
 
             <select id="theme-select" class="theme-select" aria-label="テーマをえらぶ">
                 <option value="easy_colors">🎨 いろ・かたち（どこでも）</option>
+                <option value="home">🏠 おうち の なか</option>
+                <option value="town">🚶 まち・おさんぽ</option>
+                <option value="drive">🚗 ドライブ・おでかけ</option>
+                <option value="shopping">🛒 おかいもの・モール</option>
+                <option value="all">🌿 こうえん・しぜん</option>
+                <option value="autumn_winter">🍂 あき・ふゆ（こうえん）</option>
+                <option value="spring_summer">🌸 はる・なつ（こうえん）</option>
                 <option value="mix">🌈 ミックス（ぜんぶ）</option>
-                <option value="all">🌿 しぜん（ふつう）</option>
-                <option value="autumn_winter">🍂 あき・ふゆ</option>
-                <option value="spring_summer">🌸 はる・なつ</option>
             </select>
         </div>
 
@@ -956,8 +960,8 @@
     <!-- 4. おもいでカード（アルバム）モーダル -->
     <div id="album-modal" class="modal-backdrop">
         <div class="modal-card album-card">
-            <span class="album-tag">🌳 こうえん たんけん きろく 🌳</span>
-            <h2 class="modal-title" style="font-size: 19px; margin-bottom: 2px;">しぜんの たからもの カード</h2>
+            <span class="album-tag">🔍 さがそうビンゴ きろく 🔍</span>
+            <h2 class="modal-title" style="font-size: 19px; margin-bottom: 2px;">さがそうビンゴ カード</h2>
             <p id="album-meta" class="album-meta">2026年11月21日 ・ いろ・かたち</p>
 
             <div id="album-grid" class="album-grid grid-3"></div>
@@ -978,10 +982,14 @@
             // テーマ名の表示用ラベル
             const THEME_LABELS = {
                 easy_colors: "🎨 いろ・かたち（どこでも）",
-                mix: "🌈 ミックス（ぜんぶ）",
-                all: "🌿 しぜん（ふつう）",
-                autumn_winter: "🍂 あき・ふゆ",
-                spring_summer: "🌸 はる・なつ"
+                home: "🏠 おうち の なか",
+                town: "🚶 まち・おさんぽ",
+                drive: "🚗 ドライブ・おでかけ",
+                shopping: "🛒 おかいもの・モール",
+                all: "🌿 こうえん・しぜん",
+                autumn_winter: "🍂 あき・ふゆ（こうえん）",
+                spring_summer: "🌸 はる・なつ（こうえん）",
+                mix: "🌈 ミックス（ぜんぶ）"
             };
 
             // 宝物データ一覧
@@ -991,18 +999,18 @@
                 { id: "c_yellow", name: "きいろい もの", icon: "🟡", hint: "おはな、はっぱ、かんばんなど きいろを みつけよう", category: "easy_colors" },
                 { id: "c_green", name: "みどりの もの", icon: "🟢", hint: "くさや はっぱ、みどりいろの ものを さがそう", category: "easy_colors" },
                 { id: "c_white", name: "しろい もの", icon: "⚪", hint: "しろい いし、おはな、くも でも OK！", category: "easy_colors" },
-                { id: "c_round_stone", name: "まるい いし", icon: "🪨", hint: "つるんと まるっこい カタチの いしを さがそう", category: "easy_colors" },
-                { id: "c_y_branch", name: "Yのじの えだ", icon: "🌿", hint: "アルファベットの Y に にた えだを みつけよう", category: "easy_colors" },
-                { id: "c_fluffy", name: "ふわふわな もの", icon: "☁️", hint: "わたげ、コケ、くも など ふわふわしてそうな もの", category: "easy_colors" },
-                { id: "c_shadow", name: "かげ（シルエット）", icon: "👤", hint: "じぶんや 木の かげを じめんで みつけよう！", category: "easy_colors" },
-                { id: "c_cloud", name: "そらの くも", icon: "⛅", hint: "うえを みあげて おもしろい カタチの くもを さがそう", category: "easy_colors" },
-                { id: "c_hole", name: "ちいさな あな", icon: "🕳️", hint: "じめんや 木の みきにある ちいさな あなを さがそう", category: "easy_colors" },
-                { id: "c_stripe", name: "しましま・もよう", icon: "🦓", hint: "木の かわや ゆうぐ、いしにある もようを みつけよう", category: "easy_colors" },
-                { id: "c_shiny", name: "きらきら ひかるもの", icon: "✨", hint: "たいように あたって ひかる いしや みず、はっぱ", category: "easy_colors" },
-                { id: "c_rough", name: "ざらざらな もの", icon: "🧱", hint: "木の かわや いしを さわって ざらざらを さがそう", category: "easy_colors" },
-                { id: "c_smooth", name: "つるつるな もの", icon: "🔮", hint: "すべりだいや てすり、つるつるの いしを さがそう", category: "easy_colors" },
-                { id: "c_big_tree", name: "おおきい 木", icon: "🌳", hint: "こうえんで いちばん せが たかい 木は どれかな？", category: "easy_colors" },
-                { id: "c_small_leaf", name: "ちいさい はっぱ", icon: "🌱", hint: "ゆびさき くらいの ちいさな はっぱを みつけよう", category: "easy_colors" },
+                { id: "c_blue", name: "あおい もの", icon: "🔵", hint: "そら、かんばん、ふく、どうぐなど あおいろを さがそう！", category: "easy_colors" },
+                { id: "c_round", name: "まるい もの", icon: "⭕", hint: "とけい、ボタン、いし、ボールなど まるい カタチを さがそう", category: "easy_colors" },
+                { id: "c_square", name: "しかくい もの", icon: "🟦", hint: "まど、ほん、タイル、かんばんなど しかくい ものを みつけよう", category: "easy_colors" },
+                { id: "c_triangle", name: "さんかくの もの", icon: "🔺", hint: "やね、ひょうしき、もよう など さんかくを さがそう！", category: "easy_colors" },
+                { id: "c_fluffy", name: "ふわふわな もの", icon: "☁️", hint: "ぬいぐるみ、クッション、くも、わたげ など ふわふわな もの", category: "easy_colors" },
+                { id: "c_shadow", name: "かげ（シルエット）", icon: "👤", hint: "じぶんや ものの かげを ゆかや じめんで みつけよう！", category: "easy_colors" },
+                { id: "c_stripe", name: "しましま・もよう", icon: "🦓", hint: "ふく、かべ、ゆうぐ、いしにある もようを みつけよう", category: "easy_colors" },
+                { id: "c_shiny", name: "きらきら ひかるもの", icon: "✨", hint: "ひかりに あたって キラッと ひかる ものを さがそう", category: "easy_colors" },
+                { id: "c_rough", name: "ざらざらな もの", icon: "🧱", hint: "かべ、いし、きの かわ など ざらざらした もの", category: "easy_colors" },
+                { id: "c_smooth", name: "つるつるな もの", icon: "🔮", hint: "ガラス、てすり、テーブルなど つるつるした もの", category: "easy_colors" },
+                { id: "c_number", name: "すうじ（1・2・3…）", icon: "🔢", hint: "とけい、かんばん、くるま など すうじが かいてある もの", category: "easy_colors" },
+                { id: "c_tiny", name: "すごく ちいさいもの", icon: "🔎", hint: "ゆびさき くらいの ちいさな ものを みつけてみよう！", category: "easy_colors" },
 
                 // 2. しぜん（ふつう）
                 { id: "n_acorn", name: "どんぐり", icon: "🌰", hint: "木のしたを さがしてみよう！ぼうし付きも あるかな？", category: "all" },
@@ -1019,6 +1027,80 @@
                 { id: "n_ladybug", name: "テントウムシ", icon: "🐞", hint: "はっぱの うえにいる あかや きいろの むし", category: "all" },
                 { id: "n_clover", name: "クローバー", icon: "☘️", hint: "よつばの クローバーも かくれているかも！？", category: "all" },
                 { id: "n_feather", name: "とりの はね", icon: "🪶", hint: "とりが おとした ふわふわの はね", category: "all" },
+                { id: "n_y_branch", name: "Yのじの えだ", icon: "🌿", hint: "アルファベットの Y に にた えだを みつけよう", category: "all" },
+                { id: "n_big_tree", name: "おおきい 木", icon: "🌳", hint: "こうえんで いちばん せが たかい 木は どれかな？", category: "all" },
+
+                // 2b. おうち の なか（16こ）
+                { id: "h_clock", name: "とけい", icon: "🕒", hint: "いま なんじかな？おうちの とけいを さがそう", category: "home" },
+                { id: "h_remote", name: "リモコン", icon: "📺", hint: "テレビや エアコンの リモコンは どこかな？", category: "home" },
+                { id: "h_plush", name: "ぬいぐるみ・おもちゃ", icon: "🧸", hint: "おきにいりの ぬいぐるみや おもちゃを みつけよう", category: "home" },
+                { id: "h_book", name: "えほん・ほん", icon: "📚", hint: "すきな ほんを 1さつ みつけてみよう！", category: "home" },
+                { id: "h_cup", name: "コップ・マグカップ", icon: "☕", hint: "おみずや おちゃを のむ コップを さがそう", category: "home" },
+                { id: "h_cushion", name: "クッション・まくら", icon: "🛋️", hint: "やわらかい クッションや まくらを みつけよう", category: "home" },
+                { id: "h_light", name: "でんき・ライト", icon: "💡", hint: "おへやを あかるく てらす ライトを さがそう", category: "home" },
+                { id: "h_mirror", name: "かがみ", icon: "🪞", hint: "じぶんの かおが うつる かがみを みつけよう！", category: "home" },
+                { id: "h_towel", name: "タオル・ハンカチ", icon: "🧻", hint: "てを ふく タオルは どこに あるかな？", category: "home" },
+                { id: "h_pen", name: "ペン・えんぴつ", icon: "🖍️", hint: "おえかきや べんきょうに つかう ペンを さがそう", category: "home" },
+                { id: "h_door", name: "ドアノブ・とって", icon: "🚪", hint: "とびらを あける とってを みつけよう", category: "home" },
+                { id: "h_window", name: "まど・カーテン", icon: "🪟", hint: "そとが みえる まどや カーテンを さがそう", category: "home" },
+                { id: "h_slipper", name: "スリッパ・くつした", icon: "🧦", hint: "あしに はく ものを みつけてみよう！", category: "home" },
+                { id: "h_key", name: "カギ・マグネット", icon: "🧲", hint: "れいぞうこの マグネットや カギを さがそう", category: "home" },
+                { id: "h_bag", name: "カバン・リュック", icon: "🎒", hint: "おでかけや がっこうに もっていく カバン！", category: "home" },
+                { id: "h_calendar", name: "カレンダー・しゃしん", icon: "🖼️", hint: "かべに かざってある カレンダーや しゃしんを さがそう", category: "home" },
+
+                // 2c. まち・おさんぽ（16こ）
+                { id: "t_signal", name: "しんごうき", icon: "🚦", hint: "あか・き・あお！しんごうきを みつけよう", category: "town" },
+                { id: "t_vending", name: "じどうはんばいき", icon: "🥤", hint: "のみものが かえる じはんきを さがそう！", category: "town" },
+                { id: "t_post", name: "ゆうびんポスト", icon: "📮", hint: "おてがみを いれる あかい ポストは あるかな？", category: "town" },
+                { id: "t_manhole", name: "マンホール", icon: "⚙️", hint: "どうろにある まるい ふた！もようも みてみよう", category: "town" },
+                { id: "t_crosswalk", name: "おうだんほどう", icon: "🦓", hint: "しろい しましまの おうだんほどう！", category: "town" },
+                { id: "t_stop", name: "とまれの ひょうしき", icon: "🛑", hint: "あかい さんかくの「とまれ」を さがそう", category: "town" },
+                { id: "t_bike", name: "じてんしゃ", icon: "🚲", hint: "はしっている・とまっている じてんしゃを みつけよう", category: "town" },
+                { id: "t_redcar", name: "あかい くるま", icon: "🚗", hint: "まっかな くるまが とおるかな？", category: "town" },
+                { id: "t_whitecar", name: "しろい くるま", icon: "🚙", hint: "しろい くるまを みつけて タップ！", category: "town" },
+                { id: "t_dogcat", name: "いぬ・ねこ・とり", icon: "🐶", hint: "おさんぽ中の ワンちゃんや とりさんを さがそう", category: "town" },
+                { id: "t_flower", name: "みちばたの おはな", icon: "🌷", hint: "うえきばちや かだんに さいている おはな", category: "town" },
+                { id: "t_sign", name: "おみせの かんばん", icon: "🪧", hint: "おもしろい マークや えが かいてある かんばん", category: "town" },
+                { id: "t_bench", name: "ベンチ・いす", icon: "🪑", hint: "ひとやすみ できる ベンチを みつけよう", category: "town" },
+                { id: "t_stairs", name: "かいだん・はし", icon: "🪜", hint: "のぼりおり する かいだんや はしを さがそう", category: "town" },
+                { id: "t_bus", name: "バス・トラック", icon: "🚌", hint: "おおきな はたらく くるまを みつけよう！", category: "town" },
+                { id: "t_mirror", name: "カーブミラー", icon: "🟠", hint: "まがりかどにある オレンジの まるい かがみ！", category: "town" },
+
+                // 2d. ドライブ・おでかけ（16こ）
+                { id: "d_truck", name: "おおきい トラック", icon: "🚚", hint: "にもつを はこぶ おおきな トラックを さがそう！", category: "drive" },
+                { id: "d_bus", name: "バス", icon: "🚌", hint: "ひとを いっぱい のせて はしる バス！", category: "drive" },
+                { id: "d_taxi", name: "タクシー", icon: "🚕", hint: "やねに ランプが ついた タクシーを みつけよう", category: "drive" },
+                { id: "d_emergency", name: "はたらく くるま", icon: "🚒", hint: "パトカー、きゅうきゅうしゃ、しょうぼうしゃ、クレーン車など！", category: "drive" },
+                { id: "d_konbini", name: "コンビニ", icon: "🏪", hint: "おなじみの コンビニの かんばんを さがそう", category: "drive" },
+                { id: "d_gas", name: "ガソリンスタンド", icon: "⛽", hint: "くるまが ごはんを たべる ガソリンスタンド！", category: "drive" },
+                { id: "d_bridge", name: "はし・トンネル", icon: "🌉", hint: "かわを わたる はし や トンネルを みつけよう", category: "drive" },
+                { id: "d_mountain", name: "やま・かわ・うみ", icon: "⛰️", hint: "まどの そとに みえる しぜんの けしき！", category: "drive" },
+                { id: "d_yellowcar", name: "きいろい くるま", icon: "💛", hint: "めずらしい きいろい くるまを さがせ！", category: "drive" },
+                { id: "d_bluecar", name: "あおい くるま", icon: "🚙", hint: "かっこいい あおい くるまを みつけよう", category: "drive" },
+                { id: "d_signal", name: "しんごうき", icon: "🚦", hint: "あおになったら しゅっぱつ しんこう！", category: "drive" },
+                { id: "d_train", name: "でんしゃ・せんろ", icon: "🚃", hint: "ふみきりや せんろ、でんしゃが みえるかな？", category: "drive" },
+                { id: "d_bigsign", name: "おおきい かんばん", icon: "🛣️", hint: "みちあんないの あおい・みどりの かんばん！", category: "drive" },
+                { id: "d_parking", name: "Pマーク（ちゅうしゃ）", icon: "🅿️", hint: "ちゅうしゃじょうの「P」の マークを さがそう", category: "drive" },
+                { id: "d_sky", name: "ひこうき・そらの くも", icon: "✈️", hint: "そらを みあげて ひこうきや おもしろい くもを さがそう", category: "drive" },
+                { id: "d_restaurant", name: "ごはんやさん", icon: "🍔", hint: "おいしそうな おみせの かんばんを みつけよう！", category: "drive" },
+
+                // 2e. おかいもの・モール（16こ）
+                { id: "s_escalator", name: "エスカレーター", icon: "🪜", hint: "うごく かいだん！のりおりに きをつけてね", category: "shopping" },
+                { id: "s_elevator", name: "エレベーター", icon: "🛗", hint: "うえや したに うごく エレベーターを みつけよう", category: "shopping" },
+                { id: "s_cart", name: "カート・かいものかご", icon: "🛒", hint: "おかいものに つかう カートや かご！", category: "shopping" },
+                { id: "s_exit", name: "ひじょうぐち マーク", icon: "🏃", hint: "みどりの はしっている ひとの マークを さがそう！", category: "shopping" },
+                { id: "s_toy", name: "おもちゃ・えほん", icon: "🎁", hint: "ワクワクする おもちゃや ほんの コーナー！", category: "shopping" },
+                { id: "s_food", name: "おいしそうな たべもの", icon: "🍩", hint: "パン、スイーツ、くだもの など おいしそうな もの", category: "shopping" },
+                { id: "s_poster", name: "おおきい ポスター", icon: "🖼️", hint: "かべや てんじょうから つるされた ポスター！", category: "shopping" },
+                { id: "s_bench", name: "やすむ ベンチ", icon: "🛋️", hint: "つかれたときに すわれる ベンチや ソファ", category: "shopping" },
+                { id: "s_toilet", name: "トイレの マーク", icon: "🚻", hint: "あか・あおの トイレの あんないマーク！", category: "shopping" },
+                { id: "s_vending", name: "じはんき・ガチャガチャ", icon: "🎰", hint: "ガチャガチャや のみものの じはんきを さがそう", category: "shopping" },
+                { id: "s_clock", name: "おおきい とけい", icon: "🕰️", hint: "おみせの なかにある とけいは どこかな？", category: "shopping" },
+                { id: "s_mannequin", name: "ようふくの にんぎょう", icon: "👗", hint: "おしゃれな ふくを きた マネキンを みつけよう", category: "shopping" },
+                { id: "s_reditem", name: "あかい しょうひん", icon: "🍎", hint: "おみせの なかで あかい ものを みつけよう！", category: "shopping" },
+                { id: "s_light", name: "キラキラの ライト", icon: "✨", hint: "てんじょうの きれいな しょうめいを みあげてみよう", category: "shopping" },
+                { id: "s_map", name: "フロアマップ（ちず）", icon: "🗺️", hint: "おみせの ばしょが わかる ちずを さがそう", category: "shopping" },
+                { id: "s_register", name: "レジ・おかねはらう所", icon: "🧾", hint: "ピッ！と おかいけい する ばしょを みつけよう", category: "shopping" },
 
                 // 3. あき・ふゆ
                 { id: "aw_acorn", name: "どんぐり", icon: "🌰", hint: "コロコロ ころがる どんぐりを みつけよう", category: "autumn_winter" },
@@ -1145,19 +1227,16 @@
 
             // テーマに応じたアイテム候補を取得
             function getPoolForTheme(theme) {
-                if (theme === "easy_colors") {
-                    return TREASURE_ITEMS.filter(function (i) { return i.category === "easy_colors"; });
-                }
                 if (theme === "mix") {
                     return TREASURE_ITEMS.slice();
                 }
-                if (theme === "all") {
-                    return TREASURE_ITEMS.filter(function (i) { return i.category === "all"; });
+                if (theme === "autumn_winter" || theme === "spring_summer") {
+                    // 季節テーマは該当季節＋通年自然から補完
+                    const seasonal = shuffle(TREASURE_ITEMS.filter(function (i) { return i.category === theme; }));
+                    const general = shuffle(TREASURE_ITEMS.filter(function (i) { return i.category === "all"; }));
+                    return seasonal.concat(general);
                 }
-                // 季節テーマは該当季節＋通年自然から補完
-                const seasonal = shuffle(TREASURE_ITEMS.filter(function (i) { return i.category === theme; }));
-                const general = shuffle(TREASURE_ITEMS.filter(function (i) { return i.category === "all"; }));
-                return seasonal.concat(general);
+                return TREASURE_ITEMS.filter(function (i) { return i.category === theme; });
             }
 
             // ゲームの初期化・ボード生成

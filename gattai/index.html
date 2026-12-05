@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>バラバラがったい！</title>
+<style>
+  :root {
+    --bg-main: #faf5ff;
+    --bg-dot: #e9d5ff;
+    --primary: #9333ea;
+    --primary-dark: #6b21a8;
+    --primary-soft: #f3e8ff;
+    --accent: #f59e0b;
+    --accent-dark: #b45309;
+    --pink: #ec4899;
+    --pink-dark: #be185d;
+    --teal: #14b8a6;
+    --teal-dark: #0f766e;
+    --text-main: #2e1065;
+    --text-sub: #6b21a8;
+    --border-dark: #2e1065;
+    --card-bg: #ffffff;
+    --shadow-pop: 0 5px 0 #2e1065;
+    --shadow-pop-sm: 0 3px 0 #2e1065;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", "Meiryo", sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(var(--bg-dot) 2px, transparent 2px);
+    background-size: 22px 22px;
+    color: var(--text-main);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* ヘッダー */
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid var(--border-dark);
+    box-shadow: 0 4px 12px rgba(107, 33, 168, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-inner {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .brand-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #f3e8ff;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-pill {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.1s;
+  }
+
+  .icon-pill:active {
+    transform: scale(0.94);
+  }
+
+  /* メインコンテナ */
+  main {
+    width: 100%;
+    max-width: 500px;
+    flex: 1;
+    padding: 14px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeSlide 0.26s ease;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* カード */
+  .card {
+    background: var(--card-bg);
+    border: 3px solid var(--border-dark);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border: 2px solid #d8b4fe;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    color: var(--text-main);
+  }
+
+  .hero-title span {
+    color: var(--primary);
+  }
+
+  .hero-desc {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #5b21b6;
+    line-height: 1.5;
+  }
+
+  /* コース選択 */
+  .section-label {
+    font-size: 0.9rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .course-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .course-btn {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 3px solid #d8b4fe;
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-main);
+    transition: all 0.14s ease;
+  }
+
+  .course-btn.selected {
+    background: var(--primary-soft);
+    border-color: var(--border-dark);
+    box-shadow: var(--shadow-pop-sm);
+    transform: translateY(-1px);
+  }
+
+  .course-emoji {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid #d8b4fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .course-btn.selected .course-emoji {
+    border-color: var(--border-dark);
+    background: #fef3c7;
+  }
+
+  .course-name {
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 2px;
+  }
+
+  .course-parts {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #6b21a8;
+  }
+
+  /* トグル行 */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fefce8;
+    border: 2.5px solid #facc15;
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+
+  .toggle-info strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: #854d0e;
+  }
+
+  .toggle-info span {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #a16207;
+  }
+
+  .switch-btn {
+    min-width: 66px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 2.5px solid var(--border-dark);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--border-dark);
+    transition: transform 0.1s;
+  }
+
+  .switch-btn.on {
+    background: #22c55e;
+    color: #fff;
+  }
+
+  .switch-btn.off {
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  .switch-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  /* ポップボタン */
+  .btn-main {
+    width: 100%;
+    border: 3px solid var(--border-dark);
+    border-radius: 18px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: var(--shadow-pop);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+
+  .btn-main:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--border-dark);
+  }
+
+  .btn-purple {
+    background: linear-gradient(180deg, #a855f7 0%, #9333ea 100%);
+  }
+
+  .btn-pink {
+    background: linear-gradient(180deg, #f472b6 0%, #ec4899 100%);
+  }
+
+  .btn-amber {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+    color: #451a03;
+  }
+
+  .btn-teal {
+    background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 100%);
+  }
+
+  .btn-sub {
+    border: 2.5px solid var(--border-dark);
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: #fff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: var(--shadow-pop-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+
+  .btn-sub:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  /* ステップ進捗バー */
+  .step-progress {
+    display: flex;
+    gap: 6px;
+  }
+
+  .step-pill {
+    flex: 1;
+    background: #fff;
+    border: 2.5px solid #d8b4fe;
+    border-radius: 12px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #7e22ce;
+    transition: all 0.2s;
+  }
+
+  .step-pill.current {
+    background: #fef08a;
+    border-color: var(--border-dark);
+    color: var(--text-main);
+    box-shadow: 0 2px 0 var(--border-dark);
+  }
+
+  .step-pill.done {
+    background: #bbf7d0;
+    border-color: #15803d;
+    color: #14532d;
+  }
+
+  /* 撮影ガイドバナー */
+  .target-banner {
+    background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+    border: 3px solid var(--border-dark);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  .target-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .target-badge {
+    background: var(--primary);
+    color: #fff;
+    border: 2px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .target-name {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--text-main);
+  }
+
+  .target-tip {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  /* カメラファインダー */
+  .camera-frame-wrap {
+    position: relative;
+    width: 100%;
+    background: #1e1b4b;
+    border: 3px solid var(--border-dark);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-pop);
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .camera-frame-wrap.ratio-wide {
+    aspect-ratio: 16 / 8;
+  }
+
+  .camera-frame-wrap.ratio-tall {
+    aspect-ratio: 4 / 3;
+  }
+
+  #camera-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #camera-video.mirrored {
+    transform: scaleX(-1);
+  }
+
+  #captured-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .guide-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .guide-overlay svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .secret-curtain-preview {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      #7e22ce,
+      #7e22ce 14px,
+      #9333ea 14px,
+      #9333ea 28px
+    );
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 16px;
+    gap: 6px;
+  }
+
+  .secret-curtain-preview.show {
+    display: flex;
+  }
+
+  .camera-fallback-box {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #312e81 0%, #4c1d95 100%);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .camera-fallback-box.show {
+    display: flex;
+  }
+
+  .camera-tools-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .shutter-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .review-actions {
+    display: none;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8px;
+  }
+
+  .review-actions.show {
+    display: grid;
+  }
+
+  /* 交代バナー画面 */
+  .handoff-box {
+    text-align: center;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .handoff-emoji {
+    font-size: 4rem;
+    animation: bounce 1.3s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* 合体結果プレビュー */
+  .reveal-stage {
+    position: relative;
+    background: #fff;
+    border: 3px solid var(--border-dark);
+    border-radius: 22px;
+    padding: 12px;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .reveal-locked {
+    min-height: 300px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #7e22ce,
+      #7e22ce 16px,
+      #a855f7 16px,
+      #a855f7 32px
+    );
+    border-radius: 16px;
+    border: 3px dashed #fef08a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 24px 16px;
+    gap: 12px;
+  }
+
+  .reveal-locked h2 {
+    font-size: 1.45rem;
+    font-weight: 900;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .fusion-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid var(--border-dark);
+    background: #1e1b4b;
+  }
+
+  .fusion-stack.framed {
+    gap: 6px;
+    padding: 6px;
+    background: #fef3c7;
+  }
+
+  .fusion-part {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #0f172a;
+    animation: popPart 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .fusion-stack.framed .fusion-part {
+    border-radius: 10px;
+    border: 2px solid var(--border-dark);
+  }
+
+  @keyframes popPart {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .fusion-part img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+
+  .part-tag-chip {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    background: rgba(46, 16, 101, 0.72);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .fusion-stack:not(.show-tags) .part-tag-chip {
+    display: none;
+  }
+
+  .part-mini-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .part-control-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #faf5ff;
+    border: 2px solid #e9d5ff;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .part-control-btns {
+    display: flex;
+    gap: 4px;
+  }
+
+  .mini-act-btn {
+    border: 2px solid var(--border-dark);
+    background: #fff;
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .mini-act-btn:active {
+    transform: translateY(1px);
+  }
+
+  /* 名前入力＆スタイル切替 */
+  .name-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .name-input {
+    flex: 1;
+    border: 2.5px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-main);
+    background: #fff;
+    outline: none;
+    user-select: text;
+  }
+
+  .style-pills {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .style-pill {
+    flex: 1;
+    border: 2px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 7px 6px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .style-pill.active {
+    background: #fef08a;
+    box-shadow: 0 2px 0 var(--border-dark);
+  }
+
+  /* 保存モーダル */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(46, 16, 101, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border: 3px solid var(--border-dark);
+    border-radius: 22px;
+    max-width: 420px;
+    width: 100%;
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+
+  .modal-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid #e9d5ff;
+    margin: 10px 0;
+    user-select: auto;
+    -webkit-touch-callout: default;
+  }
+
+  .toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2e1065;
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 9px 16px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    z-index: 80;
+    display: none;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    display: block;
+    animation: fadeSlide 0.2s ease;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="toast" class="toast"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" id="brand-home">
+      <span class="brand-icon">🧩</span>
+      <div>
+        <h1>バラバラがったい！</h1>
+        <div class="brand-sub">パーツをとって へんしん させよう</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-sound" class="icon-pill" type="button">🔊 おとON</button>
+      <button id="btn-help" class="icon-pill" type="button">❓</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==========================================
+       画面1: スタート＆コース選択
+  =========================================== -->
+  <section id="screen-start" class="screen active">
+    <div class="card" style="text-align: center;">
+      <div class="hero-badge">📸 みんなで わいわい カメラゲーム</div>
+      <h2 class="hero-title"><span>バラバラ</span> がったい！</h2>
+      <p class="hero-desc">
+        かおや からだの パーツを じゅんばんに パシャッ！<br>
+        さいごに ぜんぶ がったい させると どんな すがたに なるかな？
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="section-label">🎯 コースを えらぼう</div>
+      <div class="course-list" id="course-list"></div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <strong>🙈 ひみつモード（おすすめ！）</strong>
+        <span>とった しゃしんを かくして さいごに ドキドキ はっぴょう！</span>
+      </div>
+      <button id="btn-secret-toggle" class="switch-btn on" type="button">ON</button>
+    </div>
+
+    <button id="btn-start-game" class="btn-main btn-purple" type="button">
+      <span>📸</span>
+      <span>ゲーム スタート！</span>
+    </button>
+  </section>
+
+  <!-- ==========================================
+       画面2: パーツさつえい
+  =========================================== -->
+  <section id="screen-shoot" class="screen">
+    <div class="step-progress" id="step-progress"></div>
+
+    <div class="target-banner">
+      <div class="target-left">
+        <span class="target-badge" id="shoot-step-badge">1 / 3</span>
+        <div>
+          <div class="target-name" id="shoot-part-name">① おでこ・かみのけ</div>
+          <div class="target-tip" id="shoot-part-tip">わくに あわせて とってね！</div>
+        </div>
+      </div>
+      <span id="shoot-part-icon" style="font-size: 1.9rem;">👒</span>
+    </div>
+
+    <div class="camera-frame-wrap" id="camera-frame-wrap">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <img id="captured-preview" alt="さつえいプレビュー">
+      <div class="guide-overlay" id="guide-overlay"></div>
+
+      <!-- ひみつモード撮影後カーテン -->
+      <div class="secret-curtain-preview" id="secret-curtain-preview">
+        <div style="font-size: 2.6rem;">🙈✨</div>
+        <div style="font-size: 1.15rem; font-weight: 900;">パシャッ！ とれたよ！</div>
+        <div style="font-size: 0.8rem; font-weight: 700; opacity: 0.92;">かんせいは さいごの おたのしみ♪</div>
+      </div>
+
+      <!-- カメラが使えないときの案内 -->
+      <div class="camera-fallback-box" id="camera-fallback-box">
+        <div style="font-size: 2.4rem;">📷</div>
+        <div style="font-size: 0.95rem; font-weight: 900;">したのボタンから しゃしんを とってね！</div>
+        <div style="font-size: 0.76rem; opacity: 0.9;">カメラきどう・アルバム・おためしイラストが つかえるよ</div>
+      </div>
+    </div>
+
+    <!-- 撮影前ボタン -->
+    <div class="shutter-row" id="shutter-controls">
+      <button id="btn-shutter" class="btn-main btn-pink" type="button">
+        <span>📸</span>
+        <span>パシャッ！ とる</span>
+      </button>
+
+      <div class="camera-tools-row">
+        <button id="btn-flip-cam" class="btn-sub" type="button">🔄 うち・そと</button>
+        <button id="btn-file-pick" class="btn-sub" type="button">📁 しゃしんをえらぶ</button>
+      </div>
+
+      <button id="btn-demo-shot" class="btn-sub" type="button" style="background: #fef9c3;">
+        🎨 おためしイラストで とってみる
+      </button>
+    </div>
+
+    <!-- 撮影後ボタン -->
+    <div class="review-actions" id="review-controls">
+      <button id="btn-retake" class="btn-sub" type="button">🔁 とりなおす</button>
+      <button id="btn-next-part" class="btn-main btn-teal" type="button">つぎへ すすむ ➡</button>
+    </div>
+
+    <input type="file" id="file-input" accept="image/*" capture="environment" class="hidden">
+  </section>
+
+  <!-- ==========================================
+       画面3: つぎの人へバトンタッチ（ひみつモード用）
+  =========================================== -->
+  <section id="screen-handoff" class="screen">
+    <div class="card handoff-box">
+      <div class="handoff-emoji">🤝</div>
+      <div class="hero-badge" id="handoff-progress-text">1 / 3 かんりょう！</div>
+      <h2 style="font-size: 1.4rem; font-weight: 900;">つぎの パーツへ！</h2>
+      <p style="font-size: 0.9rem; font-weight: 700; color: #5b21b6; line-height: 1.55;">
+        つぎは <strong id="handoff-next-name" style="color: #9333ea; font-size: 1.05rem;">② め・はな</strong> を とるよ！<br>
+        みんなで あそぶときは つぎの ひとに スマホを わたしてね♪
+      </p>
+      <button id="btn-handoff-go" class="btn-main btn-purple" type="button" style="margin-top: 6px;">
+        <span>📸</span>
+        <span>じゅんび OK！ さつえいへ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       画面4: がったい はっぴょう！
+  =========================================== -->
+  <section id="screen-result" class="screen">
+    <div class="reveal-stage">
+      <!-- 未オープン状態（ひみつモード） -->
+      <div id="reveal-locked" class="reveal-locked hidden">
+        <div style="font-size: 3.4rem;">🎁✨</div>
+        <h2>ぜんぶの パーツが そろったよ！</h2>
+        <p style="font-size: 0.88rem; font-weight: 700;">どんな バラバラがったい に なったかな…？</p>
+        <button id="btn-open-reveal" class="btn-main btn-amber" type="button" style="max-width: 280px;">
+          <span>🎉</span>
+          <span>せーの！ がったい オープン！</span>
+        </button>
+      </div>
+
+      <!-- オープン後 -->
+      <div id="reveal-opened">
+        <div style="text-align: center; margin-bottom: 8px;">
+          <span class="hero-badge" id="result-course-badge" style="margin-bottom: 4px;">✨ かんせい！</span>
+          <h2 id="result-char-title" style="font-size: 1.3rem; font-weight: 900; color: var(--primary-dark);">バラバラがったい キャラ</h2>
+        </div>
+
+        <div id="fusion-stack" class="fusion-stack"></div>
+
+        <!-- スタイル切り替え -->
+        <div class="style-pills">
+          <button id="btn-style-seamless" class="style-pill active" type="button">🧩 ぴったり がったい</button>
+          <button id="btn-style-framed" class="style-pill" type="button">🖼️ コマわり わく</button>
+          <button id="btn-toggle-tags" class="style-pill" type="button">🏷️ なまえ表示</button>
+        </div>
+
+        <!-- キャラ名ジェネレーター -->
+        <div class="name-row">
+          <input id="char-name-input" class="name-input" type="text" maxlength="24" placeholder="なまえを つけよう！">
+          <button id="btn-random-name" class="btn-sub" type="button" style="background: #fef08a;">✨ おまかせ</button>
+        </div>
+
+        <!-- 各パーツの微調整（反転・撮り直し） -->
+        <div class="part-mini-bar" id="part-controls-list"></div>
+      </div>
+    </div>
+
+    <button id="btn-save-image" class="btn-main btn-amber" type="button">
+      <span>💾</span>
+      <span>1まいの しゃしんに ほぞん！</span>
+    </button>
+
+    <div class="camera-tools-row">
+      <button id="btn-play-again" class="btn-sub" type="button">🔁 もういちど あそぶ</button>
+      <button id="btn-back-top" class="btn-sub" type="button">🏠 コースえらびへ</button>
+    </div>
+  </section>
+</main>
+
+<!-- あそびかたモーダル -->
+<div id="help-modal" class="modal-backdrop">
+  <div class="modal-box" style="text-align: left;">
+    <h2 style="font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 10px;">🧩 バラバラがったい！の あそびかた</h2>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; font-weight: 700; line-height: 1.5; margin-bottom: 14px;">
+      <li style="background: #faf5ff; padding: 8px 10px; border-radius: 12px; border: 1.5px solid #e9d5ff;">1️⃣ <strong>コースをえらぶ：</strong>「かお」「ぜんしん」「めちゃバラかお」から すきなコースを えらんでね！</li>
+      <li style="background: #faf5ff; padding: 8px 10px; border-radius: 12px; border: 1.5px solid #e9d5ff;">2️⃣ <strong>じゅんばんに とる：</strong>かぞくや おともだち、ぬいぐるみ、イラストなど、いろんな人のパーツを じゅんばんに パシャッ！</li>
+      <li style="background: #faf5ff; padding: 8px 10px; border-radius: 12px; border: 1.5px solid #e9d5ff;">3️⃣ <strong>どきどき がったい！：</strong>ぜんぶ とれたら「せーの！」で オープン！おもしろい なまえを つけて 1まいの しゃしんに ほぞん できるよ！</li>
+    </ul>
+    <button id="btn-close-help" class="btn-main btn-purple" type="button">わかった！</button>
+  </div>
+</div>
+
+<!-- 保存モーダル（長押し＆共有バックアップ） -->
+<div id="save-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <h2 style="font-size: 1.15rem; font-weight: 900; color: var(--primary-dark);">📸 がったい しゃしん かんせい！</h2>
+    <p style="font-size: 0.78rem; font-weight: 700; color: #6b21a8; margin-top: 4px;">
+      ほぞんできないときは、したの がぞうを <strong>ながおし</strong> して ほぞんしてね！
+    </p>
+    <img id="saved-image-preview" alt="バラバラがったい完成画像">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+      <button id="btn-download-again" class="btn-sub" type="button" style="background: #fef08a;">⬇️ ダウンロード</button>
+      <button id="btn-share-image" class="btn-sub" type="button" style="background: #dcfce7;">📤 シェア</button>
+    </div>
+    <button id="btn-close-save" class="btn-main btn-purple" type="button">とじる</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // =========================================================
+  // コース定義
+  // =========================================================
+  const COURSES = [
+    {
+      id: "face3",
+      name: "かお がったい（3パーツ）",
+      emoji: "😊",
+      desc: "①おでこ・かみ → ②め・はな → ③くち・あご",
+      ratioClass: "",
+      stripW: 900,
+      stripH: 460,
+      parts: [
+        { id: "hair", label: "① おでこ・かみのけ", short: "かみのけ", icon: "👒", tip: "あたまの うえ・かみのけを わくに いれよう！", guide: "hair" },
+        { id: "eyes", label: "② め・はな", short: "め・はな", icon: "👀", tip: "りょうめと はなを まんなかに あわせてね！", guide: "eyes" },
+        { id: "mouth", label: "③ くち・あご", short: "くち・あご", icon: "👄", tip: "にっこり？変がお？くちもとを とろう！", guide: "mouth" }
+      ]
+    },
+    {
+      id: "body3",
+      name: "ぜんしん がったい（3パーツ）",
+      emoji: "🧍",
+      desc: "①あたま・かお → ②からだ・うで → ③あし・くつ",
+      ratioClass: "ratio-tall",
+      stripW: 900,
+      stripH: 600,
+      parts: [
+        { id: "head", label: "① あたま・かお", short: "あたま", icon: "😀", tip: "あたまから くびまでを わくに いれよう！", guide: "head" },
+        { id: "torso", label: "② からだ・うで", short: "からだ", icon: "👕", tip: "かたから おなか・ポーズした うでを とろう！", guide: "torso" },
+        { id: "legs", label: "③ あし・くつ", short: "あし", icon: "👟", tip: "こしから あしさき・くつまでを パシャッ！", guide: "legs" }
+      ]
+    },
+    {
+      id: "face4",
+      name: "めちゃバラ かお（4パーツ）",
+      emoji: "🤪",
+      desc: "①かみ → ②め → ③はな → ④くち の 4だんがったい！",
+      ratioClass: "ratio-wide",
+      stripW: 900,
+      stripH: 360,
+      parts: [
+        { id: "hair4", label: "① かみのけ・ぼうし", short: "かみ", icon: "🎩", tip: "まえがみや ぼうしを わくいっぱいに！", guide: "hair" },
+        { id: "eyes4", label: "② め・まゆげ", short: "め", icon: "👀", tip: "めと まゆげだけを よこながに パシャッ！", guide: "eyes" },
+        { id: "nose4", label: "③ はな・ほっぺ", short: "はな", icon: "👃", tip: "はなと ほっぺを どあっぷで とろう！", guide: "nose" },
+        { id: "mouth4", label: "④ くち・あご", short: "くち", icon: "👅", tip: "おおきな くちや 変がおで さいごの しめ！", guide: "mouth" }
+      ]
+    }
+  ];
+
+  // おもしろランダムキャラ名パーツ
+  const NAME_PREFIX = [
+    "ミラクル", "どっきり", "スーパー", "ふわとろ", "ギガ", "ぷにぷに",
+    "うっかり", "キラキラ", "へんしん", "びっくり", "ぐるぐる", "わくわく"
+  ];
+  const NAME_MIDDLE = [
+    "ニヤニヤ", "ぱっちり", "もじゃもじゃ", "ツルツル", "ニコニコ", "キョロキョロ",
+    "ガブガブ", "ドヤがお", "おとぼけ", "ピョンピョン", "ぷっくり", "シャキーン"
+  ];
+  const NAME_SUFFIX = [
+    "まじん", "キング", "モンスター", "ヒーロー", "はかせ", "せんちょう",
+    "ロボット", "ようせい", "たいちょう", "うちゅうじん", "プリンセス", "にんじゃ"
+  ];
+
+  // =========================================================
+  // アプリ状態
+  // =========================================================
+  const state = {
+    courseId: "face3",
+    secretMode: true,
+    soundEnabled: true,
+    currentPartIdx: 0,
+    retakeSingleIdx: null, // 結果画面から1パーツだけ撮り直すとき
+    captured: [],          // [{ dataUrl, flipped }]
+    cameraStream: null,
+    facingMode: "user",
+    cameraAvailable: false,
+    revealed: false,
+    framedStyle: false,
+    showTags: false,
+    charName: "",
+    lastSavedBlob: null,
+    lastSavedDataUrl: null
+  };
+
+  // DOM 参照
+  const screens = {
+    start: document.getElementById("screen-start"),
+    shoot: document.getElementById("screen-shoot"),
+    handoff: document.getElementById("screen-handoff"),
+    result: document.getElementById("screen-result")
+  };
+
+  const els = {
+    brandHome: document.getElementById("brand-home"),
+    btnSound: document.getElementById("btn-sound"),
+    btnHelp: document.getElementById("btn-help"),
+    courseList: document.getElementById("course-list"),
+    btnSecretToggle: document.getElementById("btn-secret-toggle"),
+    btnStartGame: document.getElementById("btn-start-game"),
+    stepProgress: document.getElementById("step-progress"),
+    shootStepBadge: document.getElementById("shoot-step-badge"),
+    shootPartName: document.getElementById("shoot-part-name"),
+    shootPartTip: document.getElementById("shoot-part-tip"),
+    shootPartIcon: document.getElementById("shoot-part-icon"),
+    cameraFrameWrap: document.getElementById("camera-frame-wrap"),
+    cameraVideo: document.getElementById("camera-video"),
+    capturedPreview: document.getElementById("captured-preview"),
+    guideOverlay: document.getElementById("guide-overlay"),
+    secretCurtainPreview: document.getElementById("secret-curtain-preview"),
+    cameraFallbackBox: document.getElementById("camera-fallback-box"),
+    shutterControls: document.getElementById("shutter-controls"),
+    reviewControls: document.getElementById("review-controls"),
+    btnShutter: document.getElementById("btn-shutter"),
+    btnFlipCam: document.getElementById("btn-flip-cam"),
+    btnFilePick: document.getElementById("btn-file-pick"),
+    btnDemoShot: document.getElementById("btn-demo-shot"),
+    btnRetake: document.getElementById("btn-retake"),
+    btnNextPart: document.getElementById("btn-next-part"),
+    fileInput: document.getElementById("file-input"),
+    handoffProgressText: document.getElementById("handoff-progress-text"),
+    handoffNextName: document.getElementById("handoff-next-name"),
+    btnHandoffGo: document.getElementById("btn-handoff-go"),
+    revealLocked: document.getElementById("reveal-locked"),
+    revealOpened: document.getElementById("reveal-opened"),
+    btnOpenReveal: document.getElementById("btn-open-reveal"),
+    resultCourseBadge: document.getElementById("result-course-badge"),
+    resultCharTitle: document.getElementById("result-char-title"),
+    fusionStack: document.getElementById("fusion-stack"),
+    btnStyleSeamless: document.getElementById("btn-style-seamless"),
+    btnStyleFramed: document.getElementById("btn-style-framed"),
+    btnToggleTags: document.getElementById("btn-toggle-tags"),
+    charNameInput: document.getElementById("char-name-input"),
+    btnRandomName: document.getElementById("btn-random-name"),
+    partControlsList: document.getElementById("part-controls-list"),
+    btnSaveImage: document.getElementById("btn-save-image"),
+    btnPlayAgain: document.getElementById("btn-play-again"),
+    btnBackTop: document.getElementById("btn-back-top"),
+    helpModal: document.getElementById("help-modal"),
+    btnCloseHelp: document.getElementById("btn-close-help"),
+    saveModal: document.getElementById("save-modal"),
+    savedImagePreview: document.getElementById("saved-image-preview"),
+    btnDownloadAgain: document.getElementById("btn-download-again"),
+    btnShareImage: document.getElementById("btn-share-image"),
+    btnCloseSave: document.getElementById("btn-close-save"),
+    toast: document.getElementById("toast"),
+    confettiCanvas: document.getElementById("confetti-canvas")
+  };
+
+  // =========================================================
+  // 効果音（Web Audio API）
+  // =========================================================
+  const sfx = {
+    ctx: null,
+    getCtx() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(function () {});
+      }
+      return this.ctx;
+    },
+    tone(freq, start, dur, type, vol) {
+      if (!state.soundEnabled) return;
+      const ctx = this.getCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(vol || 0.16, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur);
+    },
+    pop() {
+      const ctx = this.getCtx();
+      if (!ctx || !state.soundEnabled) return;
+      const t = ctx.currentTime;
+      this.tone(520, t, 0.08, "sine", 0.15);
+      this.tone(740, t + 0.05, 0.1, "sine", 0.14);
+    },
+    shutter() {
+      const ctx = this.getCtx();
+      if (!ctx || !state.soundEnabled) return;
+      const t = ctx.currentTime;
+      this.tone(1100, t, 0.04, "square", 0.12);
+      this.tone(360, t + 0.04, 0.06, "triangle", 0.18);
+    },
+    fanfare() {
+      const ctx = this.getCtx();
+      if (!ctx || !state.soundEnabled) return;
+      const t = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        this.tone(f, t + i * 0.09, 0.22, "triangle", 0.18);
+      });
+      this.tone(1046.5, t + 0.38, 0.5, "sine", 0.2);
+    }
+  };
+
+  function getCourse() {
+    return COURSES.find(c => c.id === state.courseId) || COURSES[0];
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+  }
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(k => {
+      screens[k].classList.toggle("active", k === name);
+    });
+    if (name !== "shoot") {
+      stopCamera();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // =========================================================
+  // コース一覧描画
+  // =========================================================
+  function renderCourses() {
+    els.courseList.innerHTML = "";
+    COURSES.forEach(course => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "course-btn" + (state.courseId === course.id ? " selected" : "");
+      btn.innerHTML = `
+        <div class="course-emoji">${course.emoji}</div>
+        <div>
+          <div class="course-name">${course.name}</div>
+          <div class="course-parts">${course.desc}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => {
+        sfx.pop();
+        state.courseId = course.id;
+        renderCourses();
+      });
+      els.courseList.appendChild(btn);
+    });
+  }
+
+  // =========================================================
+  // 撮影ガイド SVG
+  // =========================================================
+  function getGuideSvg(guideType) {
+    const common = 'fill="none" stroke="rgba(254,240,138,0.78)" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"';
+    if (guideType === "hair") {
+      return `<svg viewBox="0 0 320 180" preserveAspectRatio="none">
+        <path d="M80,170 C80,60 115,24 160,24 C205,24 240,60 240,170" ${common}/>
+        <line x1="20" y1="158" x2="300" y2="158" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="5 5"/>
+      </svg>`;
+    }
+    if (guideType === "eyes") {
+      return `<svg viewBox="0 0 320 180" preserveAspectRatio="none">
+        <ellipse cx="115" cy="88" rx="34" ry="20" ${common}/>
+        <ellipse cx="205" cy="88" rx="34" ry="20" ${common}/>
+        <path d="M160,96 L154,142 L166,142" ${common}/>
+      </svg>`;
+    }
+    if (guideType === "nose") {
+      return `<svg viewBox="0 0 320 140" preserveAspectRatio="none">
+        <path d="M160,20 L142,95 Q160,114 178,95 Z" ${common}/>
+        <circle cx="96" cy="84" r="24" stroke="rgba(244,114,182,0.55)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+        <circle cx="224" cy="84" r="24" stroke="rgba(244,114,182,0.55)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+      </svg>`;
+    }
+    if (guideType === "mouth") {
+      return `<svg viewBox="0 0 320 180" preserveAspectRatio="none">
+        <path d="M105,66 Q160,118 215,66 Q160,82 105,66 Z" ${common}/>
+        <path d="M86,16 C86,120 118,162 160,162 C202,162 234,120 234,16" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+      </svg>`;
+    }
+    if (guideType === "head") {
+      return `<svg viewBox="0 0 320 240" preserveAspectRatio="none">
+        <ellipse cx="160" cy="112" rx="68" ry="82" ${common}/>
+        <path d="M132,192 L132,232 M188,192 L188,232" ${common}/>
+      </svg>`;
+    }
+    if (guideType === "torso") {
+      return `<svg viewBox="0 0 320 240" preserveAspectRatio="none">
+        <path d="M130,12 L190,12 L255,58 L238,118 L212,102 L212,230 L108,230 L108,102 L82,118 L65,58 Z" ${common}/>
+      </svg>`;
+    }
+    if (guideType === "legs") {
+      return `<svg viewBox="0 0 320 240" preserveAspectRatio="none">
+        <path d="M108,10 L212,10 L204,210 L170,210 L160,96 L150,210 L116,210 Z" ${common}/>
+      </svg>`;
+    }
+    return "";
+  }
+
+  // =========================================================
+  // カメラ制御
+  // =========================================================
+  function stopCamera() {
+    if (state.cameraStream) {
+      state.cameraStream.getTracks().forEach(t => t.stop());
+      state.cameraStream = null;
+    }
+    els.cameraVideo.srcObject = null;
+  }
+
+  async function startCamera() {
+    stopCamera();
+    state.cameraAvailable = false;
+    els.cameraFallbackBox.classList.remove("show");
+    els.cameraVideo.style.display = "block";
+    els.cameraVideo.classList.toggle("mirrored", state.facingMode === "user");
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      els.cameraVideo.style.display = "none";
+      els.cameraFallbackBox.classList.add("show");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      state.cameraStream = stream;
+      state.cameraAvailable = true;
+      els.cameraVideo.srcObject = stream;
+      await els.cameraVideo.play().catch(function () {});
+    } catch (e) {
+      els.cameraVideo.style.display = "none";
+      els.cameraFallbackBox.classList.add("show");
+    }
+  }
+
+  // 画像を中央クロップして指定比率の DataURL にする
+  function cropSourceToDataUrl(source, srcW, srcH, targetW, targetH, mirror) {
+    const canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+
+    const srcRatio = srcW / srcH;
+    const targetRatio = targetW / targetH;
+    let sx = 0, sy = 0, sw = srcW, sh = srcH;
+
+    if (srcRatio > targetRatio) {
+      sw = srcH * targetRatio;
+      sx = (srcW - sw) / 2;
+    } else {
+      sh = srcW / targetRatio;
+      sy = (srcH - sh) / 2;
+    }
+
+    ctx.save();
+    if (mirror) {
+      ctx.translate(targetW, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(source, sx, sy, sw, sh, 0, 0, targetW, targetH);
+    ctx.restore();
+    return canvas.toDataURL("image/jpeg", 0.9);
+  }
+
+  // おためしイラスト生成（カメラが使えない環境でも遊べる！）
+  function generateDemoPartImage(part, targetW, targetH) {
+    const canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+
+    const bgPalette = ["#fef3c7", "#dbeafe", "#fce7f3", "#dcfce7", "#ede9fe", "#ffedd5"];
+    const skinPalette = ["#fde2c8", "#fcd5b5", "#f8c8a0", "#e6f4ea", "#e0f2fe"];
+    const hairPalette = ["#292524", "#92400e", "#dc2626", "#2563eb", "#7c3aed", "#eab308"];
+    const bg = bgPalette[Math.floor(Math.random() * bgPalette.length)];
+    const skin = skinPalette[Math.floor(Math.random() * skinPalette.length)];
+    const hair = hairPalette[Math.floor(Math.random() * hairPalette.length)];
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, targetW, targetH);
+
+    // 淡い水玉
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    for (let x = 40; x < targetW; x += 90) {
+      for (let y = 40; y < targetH; y += 90) {
+        ctx.beginPath();
+        ctx.arc(x, y, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const cx = targetW / 2;
+    const cy = targetH / 2;
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = "#1e1b4b";
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    const g = part.guide;
+    if (g === "hair") {
+      // 顔の上部
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.arc(cx, targetH + 40, targetW * 0.28, Math.PI, 0);
+      ctx.fill();
+      ctx.stroke();
+      // 髪型バリエーション
+      ctx.fillStyle = hair;
+      const style = Math.floor(Math.random() * 3);
+      if (style === 0) {
+        // もこもこアフロ
+        for (let i = -3; i <= 3; i++) {
+          ctx.beginPath();
+          ctx.arc(cx + i * 62, cy + Math.abs(i) * 14, 78, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else if (style === 1) {
+        // ツンツンヘア
+        ctx.beginPath();
+        ctx.moveTo(cx - 260, targetH);
+        ctx.lineTo(cx - 220, 80);
+        ctx.lineTo(cx - 120, 150);
+        ctx.lineTo(cx - 50, 40);
+        ctx.lineTo(cx + 20, 140);
+        ctx.lineTo(cx + 110, 45);
+        ctx.lineTo(cx + 180, 140);
+        ctx.lineTo(cx + 260, targetH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // ぼうし付き
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 40, 270, 52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(cx, cy + 30, 165, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (g === "eyes") {
+      ctx.fillStyle = skin;
+      ctx.fillRect(cx - 250, 0, 500, targetH);
+      ctx.beginPath();
+      ctx.moveTo(cx - 250, 0); ctx.lineTo(cx - 250, targetH);
+      ctx.moveTo(cx + 250, 0); ctx.lineTo(cx + 250, targetH);
+      ctx.stroke();
+      const eyeType = Math.floor(Math.random() * 3);
+      [-115, 115].forEach(dx => {
+        if (eyeType === 0) {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath();
+          ctx.arc(cx + dx, cy - 10, 56, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#1e1b4b";
+          ctx.beginPath();
+          ctx.arc(cx + dx + 8, cy - 10, 26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath();
+          ctx.arc(cx + dx - 4, cy - 22, 10, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (eyeType === 1) {
+          // サングラス
+          ctx.fillStyle = "#1e1b4b";
+          ctx.fillRect(cx + dx - 68, cy - 48, 136, 78);
+          ctx.strokeStyle = "#fff";
+          ctx.beginPath();
+          ctx.moveTo(cx + dx - 45, cy - 32);
+          ctx.lineTo(cx + dx - 15, cy + 12);
+          ctx.stroke();
+          ctx.strokeStyle = "#1e1b4b";
+        } else {
+          // にっこり目
+          ctx.beginPath();
+          ctx.arc(cx + dx, cy + 18, 52, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+        }
+      });
+      if (eyeType === 1) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 47, cy - 16);
+        ctx.lineTo(cx + 47, cy - 16);
+        ctx.stroke();
+      }
+    } else if (g === "nose") {
+      ctx.fillStyle = skin;
+      ctx.fillRect(cx - 250, 0, 500, targetH);
+      ctx.beginPath();
+      ctx.moveTo(cx - 250, 0); ctx.lineTo(cx - 250, targetH);
+      ctx.moveTo(cx + 250, 0); ctx.lineTo(cx + 250, targetH);
+      ctx.stroke();
+      // ほっぺ
+      ctx.fillStyle = "rgba(244, 114, 182, 0.45)";
+      ctx.beginPath(); ctx.arc(cx - 140, cy + 15, 52, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 140, cy + 15, 52, 0, Math.PI * 2); ctx.fill();
+      // 鼻
+      ctx.fillStyle = "#fb7185";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else if (g === "mouth") {
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.moveTo(cx - 250, 0);
+      ctx.lineTo(cx - 250, targetH * 0.45);
+      ctx.quadraticCurveTo(cx, targetH * 1.05, cx + 250, targetH * 0.45);
+      ctx.lineTo(cx + 250, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      const mType = Math.floor(Math.random() * 3);
+      if (mType === 0) {
+        ctx.fillStyle = "#f43f5e";
+        ctx.beginPath();
+        ctx.arc(cx, cy - 18, 92, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (mType === 1) {
+        // ヒゲ付き
+        ctx.fillStyle = hair;
+        ctx.beginPath();
+        ctx.ellipse(cx - 65, cy - 30, 72, 26, -0.2, 0, Math.PI * 2);
+        ctx.ellipse(cx + 65, cy - 30, 72, 26, 0.2, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else {
+        // べーっ
+        ctx.beginPath();
+        ctx.moveTo(cx - 95, cy - 20);
+        ctx.lineTo(cx + 95, cy - 20);
+        ctx.stroke();
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath();
+        ctx.arc(cx + 15, cy - 20, 48, 0, Math.PI);
+        ctx.fill(); ctx.stroke();
+      }
+    } else if (g === "head") {
+      // キャラの頭
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 175, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = hair;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 35, 178, Math.PI, 0);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1e1b4b";
+      ctx.beginPath(); ctx.arc(cx - 62, cy + 10, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 62, cy + 10, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy + 55, 58, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    } else if (g === "torso") {
+      // 衣装バリエーション
+      ctx.fillStyle = hair;
+      ctx.beginPath();
+      ctx.roundRect(cx - 170, 20, 340, targetH - 40, 46);
+      ctx.fill(); ctx.stroke();
+      // 腕
+      ctx.beginPath();
+      ctx.moveTo(cx - 170, 90); ctx.lineTo(cx - 310, 210);
+      ctx.moveTo(cx + 170, 90); ctx.lineTo(cx + 310, 120);
+      ctx.lineWidth = 42;
+      ctx.strokeStyle = hair;
+      ctx.stroke();
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#1e1b4b";
+      // 胸マーク
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else {
+      // 足＆くつ
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(cx - 140, 0, 110, targetH - 120);
+      ctx.strokeRect(cx - 140, 0, 110, targetH - 120);
+      ctx.fillRect(cx + 30, 0, 110, targetH - 120);
+      ctx.strokeRect(cx + 30, 0, 110, targetH - 120);
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.ellipse(cx - 95, targetH - 80, 90, 48, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx + 95, targetH - 80, 90, 48, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    return canvas.toDataURL("image/jpeg", 0.9);
+  }
+
+  // =========================================================
+  // 撮影画面セットアップ
+  // =========================================================
+  function openShootScreen(partIdx) {
+    const course = getCourse();
+    state.currentPartIdx = partIdx;
+    const part = course.parts[partIdx];
+
+    // 進捗バー
+    els.stepProgress.innerHTML = "";
+    course.parts.forEach((p, idx) => {
+      const div = document.createElement("div");
+      const isDone = Boolean(state.captured[idx]);
+      div.className = "step-pill" + (idx === partIdx ? " current" : isDone ? " done" : "");
+      div.textContent = (isDone && idx !== partIdx ? "✅ " : "") + p.short;
+      els.stepProgress.appendChild(div);
+    });
+
+    els.shootStepBadge.textContent = `${partIdx + 1} / ${course.parts.length}`;
+    els.shootPartName.textContent = part.label;
+    els.shootPartTip.textContent = part.tip;
+    els.shootPartIcon.textContent = part.icon;
+
+    els.cameraFrameWrap.className = "camera-frame-wrap " + course.ratioClass;
+    els.guideOverlay.innerHTML = getGuideSvg(part.guide);
+
+    // 未撮影状態にリセット
+    els.capturedPreview.style.display = "none";
+    els.secretCurtainPreview.classList.remove("show");
+    els.guideOverlay.style.display = "flex";
+    els.shutterControls.classList.remove("hidden");
+    els.reviewControls.classList.remove("show");
+
+    const isLast = (state.retakeSingleIdx !== null) || (partIdx === course.parts.length - 1);
+    els.btnNextPart.textContent = isLast ? "✨ かんせい へ！" : "つぎの パーツへ ➡";
+
+    showScreen("shoot");
+    startCamera();
+  }
+
+  function onPhotoCaptured(dataUrl) {
+    sfx.shutter();
+    const idx = state.currentPartIdx;
+    state.captured[idx] = { dataUrl: dataUrl, flipped: false };
+
+    stopCamera();
+    els.cameraVideo.style.display = "none";
+    els.cameraFallbackBox.classList.remove("show");
+    els.guideOverlay.style.display = "none";
+
+    if (state.secretMode && state.retakeSingleIdx === null) {
+      els.capturedPreview.style.display = "none";
+      els.secretCurtainPreview.classList.add("show");
+    } else {
+      els.capturedPreview.src = dataUrl;
+      els.capturedPreview.style.display = "block";
+      els.secretCurtainPreview.classList.remove("show");
+    }
+
+    els.shutterControls.classList.add("hidden");
+    els.reviewControls.classList.add("show");
+  }
+
+  function advanceAfterCapture() {
+    sfx.pop();
+    const course = getCourse();
+    if (state.retakeSingleIdx !== null) {
+      state.retakeSingleIdx = null;
+      openResultScreen(true);
+      return;
+    }
+    const nextIdx = state.currentPartIdx + 1;
+    if (nextIdx < course.parts.length) {
+      if (state.secretMode) {
+        els.handoffProgressText.textContent = `${nextIdx} / ${course.parts.length} かんりょう！`;
+        els.handoffNextName.textContent = course.parts[nextIdx].label;
+        showScreen("handoff");
+      } else {
+        openShootScreen(nextIdx);
+      }
+    } else {
+      openResultScreen(!state.secretMode);
+    }
+  }
+
+  // =========================================================
+  // 結果・がったい画面
+  // =========================================================
+  function makeRandomCharName() {
+    const a = NAME_PREFIX[Math.floor(Math.random() * NAME_PREFIX.length)];
+    const b = NAME_MIDDLE[Math.floor(Math.random() * NAME_MIDDLE.length)];
+    const c = NAME_SUFFIX[Math.floor(Math.random() * NAME_SUFFIX.length)];
+    return `${a}・${b}${c}`;
+  }
+
+  function openResultScreen(alreadyRevealed) {
+    state.revealed = Boolean(alreadyRevealed);
+    if (!state.charName) {
+      state.charName = makeRandomCharName();
+    }
+    els.charNameInput.value = state.charName;
+    els.resultCharTitle.textContent = state.charName;
+    els.resultCourseBadge.textContent = `✨ ${getCourse().name}`;
+
+    els.revealLocked.classList.toggle("hidden", state.revealed);
+    els.revealOpened.classList.toggle("hidden", !state.revealed);
+
+    renderFusionResult();
+    showScreen("result");
+
+    if (state.revealed) {
+      launchConfetti();
+    }
+  }
+
+  function renderFusionResult() {
+    const course = getCourse();
+    els.fusionStack.className = "fusion-stack" + (state.framedStyle ? " framed" : "") + (state.showTags ? " show-tags" : "");
+    els.fusionStack.innerHTML = "";
+    els.partControlsList.innerHTML = "";
+
+    course.parts.forEach((part, idx) => {
+      const cap = state.captured[idx];
+      if (!cap) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "fusion-part";
+      wrap.style.animationDelay = `${idx * 0.12}s`;
+
+      const img = document.createElement("img");
+      img.src = cap.dataUrl;
+      img.alt = part.label;
+      if (cap.flipped) img.style.transform = "scaleX(-1)";
+
+      const chip = document.createElement("span");
+      chip.className = "part-tag-chip";
+      chip.textContent = part.label;
+
+      wrap.appendChild(img);
+      wrap.appendChild(chip);
+      els.fusionStack.appendChild(wrap);
+
+      // 各パーツ操作行
+      const row = document.createElement("div");
+      row.className = "part-control-item";
+      row.innerHTML = `<span>${part.icon} ${part.short}</span>`;
+
+      const btns = document.createElement("div");
+      btns.className = "part-control-btns";
+
+      const flipBtn = document.createElement("button");
+      flipBtn.type = "button";
+      flipBtn.className = "mini-act-btn";
+      flipBtn.textContent = "🪞 はんてん";
+      flipBtn.addEventListener("click", () => {
+        sfx.pop();
+        cap.flipped = !cap.flipped;
+        renderFusionResult();
+      });
+
+      const retakeBtn = document.createElement("button");
+      retakeBtn.type = "button";
+      retakeBtn.className = "mini-act-btn";
+      retakeBtn.textContent = "📸 とりなおす";
+      retakeBtn.addEventListener("click", () => {
+        sfx.pop();
+        state.retakeSingleIdx = idx;
+        openShootScreen(idx);
+      });
+
+      btns.appendChild(flipBtn);
+      btns.appendChild(retakeBtn);
+      row.appendChild(btns);
+      els.partControlsList.appendChild(row);
+    });
+
+    els.btnStyleSeamless.classList.toggle("active", !state.framedStyle);
+    els.btnStyleFramed.classList.toggle("active", state.framedStyle);
+    els.btnToggleTags.classList.toggle("active", state.showTags);
+  }
+
+  // =========================================================
+  // 記念画像書き出し（Canvas 合成 + toBlob + 長押し保存）
+  // =========================================================
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  async function buildAndSaveComposite() {
+    const course = getCourse();
+    const parts = course.parts;
+    const loaded = [];
+    for (let i = 0; i < parts.length; i++) {
+      if (!state.captured[i]) return;
+      const img = await loadImage(state.captured[i].dataUrl);
+      loaded.push({ img, flipped: state.captured[i].flipped, label: parts[i].label });
+    }
+
+    const pad = 44;
+    const headerH = 126;
+    const footerH = 128;
+    const gap = state.framedStyle ? 14 : 0;
+    const photoW = 860;
+    const partH = Math.round(photoW * (course.stripH / course.stripW));
+    const totalPhotoH = partH * loaded.length + gap * (loaded.length - 1);
+
+    const W = photoW + pad * 2;
+    const H = headerH + totalPhotoH + footerH;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 背景
+    ctx.fillStyle = "#faf5ff";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#e9d5ff";
+    for (let x = 24; x < W; x += 48) {
+      for (let y = 24; y < H; y += 48) {
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 外枠
+    ctx.strokeStyle = "#9333ea";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(14, 14, W - 28, H - 28);
+
+    // タイトル
+    ctx.fillStyle = "#7e22ce";
+    ctx.font = '900 42px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("🧩 バラバラがったい！", W / 2, 72);
+
+    ctx.fillStyle = "#6b21a8";
+    ctx.font = '700 22px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+    ctx.fillText(course.name, W / 2, 108);
+
+    // 写真枠
+    const boxX = pad;
+    const boxY = headerH;
+    ctx.fillStyle = state.framedStyle ? "#fef3c7" : "#1e1b4b";
+    ctx.fillRect(boxX - 6, boxY - 6, photoW + 12, totalPhotoH + 12);
+
+    loaded.forEach((item, idx) => {
+      const y = boxY + idx * (partH + gap);
+      ctx.save();
+      if (item.flipped) {
+        ctx.translate(boxX + photoW, y);
+        ctx.scale(-1, 1);
+        ctx.drawImage(item.img, 0, 0, photoW, partH);
+      } else {
+        ctx.drawImage(item.img, boxX, y, photoW, partH);
+      }
+      ctx.restore();
+
+      if (state.framedStyle) {
+        ctx.strokeStyle = "#2e1065";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(boxX, y, photoW, partH);
+      }
+      if (state.showTags) {
+        ctx.fillStyle = "rgba(46, 16, 101, 0.78)";
+        ctx.fillRect(boxX + 12, y + 12, 230, 36);
+        ctx.fillStyle = "#fff";
+        ctx.font = '800 20px "Hiragino Maru Gothic ProN", sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText(item.label, boxX + 24, y + 37);
+      }
+    });
+
+    ctx.strokeStyle = "#2e1065";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(boxX - 6, boxY - 6, photoW + 12, totalPhotoH + 12);
+
+    // キャラ名＆日付
+    const charTitle = (els.charNameInput.value || "").trim() || state.charName || "バラバラがったい キャラ";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#2e1065";
+    ctx.font = '900 36px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+    ctx.fillText(`★ ${charTitle} ★`, W / 2, headerH + totalPhotoH + 62);
+
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+    ctx.fillStyle = "#6b21a8";
+    ctx.font = '700 20px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+    ctx.fillText(dateStr, W / 2, headerH + totalPhotoH + 102);
+
+    const dataUrl = canvas.toDataURL("image/png");
+    state.lastSavedDataUrl = dataUrl;
+    els.savedImagePreview.src = dataUrl;
+    els.saveModal.classList.add("open");
+
+    canvas.toBlob(blob => {
+      state.lastSavedBlob = blob;
+      triggerDownload(blob, dataUrl);
+    }, "image/png");
+  }
+
+  function triggerDownload(blob, dataUrl) {
+    try {
+      const a = document.createElement("a");
+      const url = blob ? URL.createObjectURL(blob) : dataUrl;
+      a.href = url;
+      a.download = `barabara-gattai-${Date.now()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (blob) setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("がぞうを ほぞん したよ！");
+    } catch (e) {
+      showToast("がぞうを ながおし して ほぞんしてね！");
+    }
+  }
+
+  // =========================================================
+  // 紙吹雪エフェクト
+  // =========================================================
+  let confettiAnimId = null;
+  function launchConfetti() {
+    const canvas = els.confettiCanvas;
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+    const colors = ["#a855f7", "#ec4899", "#fbbf24", "#22c55e", "#38bdf8", "#f97316"];
+    const pieces = Array.from({ length: 65 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 140,
+      w: 8 + Math.random() * 7,
+      h: 5 + Math.random() * 5,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 2.5 + Math.random() * 4.5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    let frame = 0;
+    function tick() {
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (frame < 130) {
+        confettiAnimId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimId = null;
+      }
+    }
+    tick();
+  }
+
+  // =========================================================
+  // イベントリスナー
+  // =========================================================
+  els.brandHome.addEventListener("click", () => {
+    sfx.pop();
+    state.retakeSingleIdx = null;
+    showScreen("start");
+  });
+
+  els.btnSound.addEventListener("click", () => {
+    state.soundEnabled = !state.soundEnabled;
+    els.btnSound.textContent = state.soundEnabled ? "🔊 おとON" : "🔇 おとOFF";
+    if (state.soundEnabled) sfx.pop();
+  });
+
+  els.btnHelp.addEventListener("click", () => {
+    sfx.pop();
+    els.helpModal.classList.add("open");
+  });
+  els.btnCloseHelp.addEventListener("click", () => {
+    sfx.pop();
+    els.helpModal.classList.remove("open");
+  });
+  els.helpModal.addEventListener("click", e => {
+    if (e.target === els.helpModal) els.helpModal.classList.remove("open");
+  });
+
+  els.btnSecretToggle.addEventListener("click", () => {
+    sfx.pop();
+    state.secretMode = !state.secretMode;
+    els.btnSecretToggle.textContent = state.secretMode ? "ON" : "OFF";
+    els.btnSecretToggle.className = "switch-btn " + (state.secretMode ? "on" : "off");
+  });
+
+  els.btnStartGame.addEventListener("click", () => {
+    sfx.pop();
+    const course = getCourse();
+    state.captured = new Array(course.parts.length).fill(null);
+    state.retakeSingleIdx = null;
+    state.charName = "";
+    openShootScreen(0);
+  });
+
+  els.btnShutter.addEventListener("click", () => {
+    const course = getCourse();
+    if (state.cameraAvailable && els.cameraVideo.videoWidth > 0) {
+      const dataUrl = cropSourceToDataUrl(
+        els.cameraVideo,
+        els.cameraVideo.videoWidth,
+        els.cameraVideo.videoHeight,
+        course.stripW,
+        course.stripH,
+        state.facingMode === "user"
+      );
+      onPhotoCaptured(dataUrl);
+    } else {
+      // カメラ未接続時はファイルピッカーを開く
+      els.fileInput.value = "";
+      els.fileInput.click();
+    }
+  });
+
+  els.btnFlipCam.addEventListener("click", () => {
+    sfx.pop();
+    state.facingMode = state.facingMode === "user" ? "environment" : "user";
+    startCamera();
+  });
+
+  els.btnFilePick.addEventListener("click", () => {
+    sfx.pop();
+    els.fileInput.value = "";
+    els.fileInput.click();
+  });
+
+  els.fileInput.addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const course = getCourse();
+        const dataUrl = cropSourceToDataUrl(img, img.width, img.height, course.stripW, course.stripH, false);
+        onPhotoCaptured(dataUrl);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  els.btnDemoShot.addEventListener("click", () => {
+    const course = getCourse();
+    const part = course.parts[state.currentPartIdx];
+    const dataUrl = generateDemoPartImage(part, course.stripW, course.stripH);
+    onPhotoCaptured(dataUrl);
+  });
+
+  els.btnRetake.addEventListener("click", () => {
+    sfx.pop();
+    openShootScreen(state.currentPartIdx);
+  });
+
+  els.btnNextPart.addEventListener("click", advanceAfterCapture);
+
+  els.btnHandoffGo.addEventListener("click", () => {
+    sfx.pop();
+    openShootScreen(state.currentPartIdx + 1);
+  });
+
+  els.btnOpenReveal.addEventListener("click", () => {
+    sfx.fanfare();
+    state.revealed = true;
+    els.revealLocked.classList.add("hidden");
+    els.revealOpened.classList.remove("hidden");
+    renderFusionResult();
+    launchConfetti();
+  });
+
+  els.btnStyleSeamless.addEventListener("click", () => {
+    sfx.pop();
+    state.framedStyle = false;
+    renderFusionResult();
+  });
+
+  els.btnStyleFramed.addEventListener("click", () => {
+    sfx.pop();
+    state.framedStyle = true;
+    renderFusionResult();
+  });
+
+  els.btnToggleTags.addEventListener("click", () => {
+    sfx.pop();
+    state.showTags = !state.showTags;
+    renderFusionResult();
+  });
+
+  els.btnRandomName.addEventListener("click", () => {
+    sfx.pop();
+    state.charName = makeRandomCharName();
+    els.charNameInput.value = state.charName;
+    els.resultCharTitle.textContent = state.charName;
+  });
+
+  els.charNameInput.addEventListener("input", () => {
+    state.charName = els.charNameInput.value.trim();
+    els.resultCharTitle.textContent = state.charName || "バラバラがったい キャラ";
+  });
+
+  els.btnSaveImage.addEventListener("click", () => {
+    sfx.pop();
+    buildAndSaveComposite();
+  });
+
+  els.btnDownloadAgain.addEventListener("click", () => {
+    if (state.lastSavedDataUrl) {
+      triggerDownload(state.lastSavedBlob, state.lastSavedDataUrl);
+    }
+  });
+
+  els.btnShareImage.addEventListener("click", async () => {
+    if (!state.lastSavedBlob) return;
+    try {
+      const file = new File([state.lastSavedBlob], "barabara-gattai.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: "バラバラがったい！",
+          text: `${state.charName || "バラバラがったい キャラ"} が かんせいしたよ！`,
+          files: [file]
+        });
+        return;
+      }
+    } catch (e) {}
+    showToast("がぞうを ながおし して シェア・ほぞん してね！");
+  });
+
+  els.btnCloseSave.addEventListener("click", () => {
+    sfx.pop();
+    els.saveModal.classList.remove("open");
+  });
+  els.saveModal.addEventListener("click", e => {
+    if (e.target === els.saveModal) els.saveModal.classList.remove("open");
+  });
+
+  els.btnPlayAgain.addEventListener("click", () => {
+    sfx.pop();
+    const course = getCourse();
+    state.captured = new Array(course.parts.length).fill(null);
+    state.retakeSingleIdx = null;
+    state.charName = "";
+    openShootScreen(0);
+  });
+
+  els.btnBackTop.addEventListener("click", () => {
+    sfx.pop();
+    state.retakeSingleIdx = null;
+    showScreen("start");
+  });
+
+  // 初期化
+  renderCourses();
+})();
+</script>
+</body>
+</html>

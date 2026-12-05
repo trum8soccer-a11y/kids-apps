@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>どこだ？おうちフォトハント</title>
+    <title>どこどこ？フォトハント</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Zen Maru Gothic for playful, friendly Japanese typography -->
@@ -106,7 +106,7 @@
                 <i data-lucide="camera" class="w-5 h-5"></i>
             </div>
             <h1 class="font-black text-base sm:text-lg tracking-tight text-slate-800">
-                どこだ？<span class="text-coral-500">おうちフォトハント</span>
+                どこどこ？<span class="text-coral-500">フォトハント</span>
             </h1>
         </div>
         <div id="roundBadge" class="hidden bg-sunny-100 text-amber-800 font-bold text-xs sm:text-sm px-3 py-1 rounded-full border border-sunny-300">
@@ -129,15 +129,15 @@
         <section id="screen-start" class="animate-bounce-in space-y-5">
             <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-amber-100 text-center relative overflow-hidden">
                 <div class="inline-flex items-center gap-1.5 bg-coral-50 text-coral-600 font-bold text-xs px-3 py-1 rounded-full mb-3 border border-coral-100">
-                    <i data-lucide="home" class="w-3.5 h-3.5"></i> おうちで遊べるカメラゲーム
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i> どこでも遊べるカメラ宝探しゲーム
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-800 leading-tight mb-2">
-                    どこだ？<br>
-                    <span class="text-coral-500">おうちフォトハント</span>
+                    どこどこ？<br>
+                    <span class="text-coral-500">フォトハント</span>
                 </h2>
                 <p class="text-sm text-slate-600 font-medium">
-                    家の中の「ある場所」をカメラで撮影！<br>
-                    同じ場所・同じアングルを探し出そう！
+                    まわりの「ある場所」や「あるモノ」をカメラで撮影！<br>
+                    おうちでも外でも、同じ場所・同じアングルを探し出そう！
                 </p>
 
                 <!-- How to play steps -->
@@ -145,7 +145,7 @@
                     <div class="bg-coral-50/70 p-2.5 rounded-2xl border border-coral-100">
                         <div class="w-6 h-6 rounded-full bg-coral-500 text-white font-black text-xs flex items-center justify-center mb-1.5">1</div>
                         <p class="font-bold text-xs text-coral-600 mb-0.5">出題者が全部撮る</p>
-                        <p class="text-[11px] text-slate-600 leading-snug">家のどこかを設定した問題数分まとめてパシャリ！</p>
+                        <p class="text-[11px] text-slate-600 leading-snug">まわりのどこかを設定した問題数分まとめてパシャリ！</p>
                     </div>
                     <div class="bg-teal-50/70 p-2.5 rounded-2xl border border-teal-100">
                         <div class="w-6 h-6 rounded-full bg-teal-500 text-white font-black text-xs flex items-center justify-center mb-1.5">2</div>
@@ -288,7 +288,7 @@
                             <i data-lucide="message-square-plus" class="w-3.5 h-3.5 text-amber-600"></i>
                             解答者へのヒントメモ（任意・空欄でもOK）
                         </label>
-                        <input type="text" id="q-hint-input" maxlength="30" placeholder="例：リビングにあるよ！／ちょっと高いところ" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-coral-400">
+                        <input type="text" id="q-hint-input" maxlength="30" placeholder="例：ちかくにあるよ！／ちょっと高いところ" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-coral-400">
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5">
@@ -566,7 +566,7 @@
 
                 <!-- Generated High-Res Collage Preview -->
                 <div class="relative rounded-2xl overflow-hidden border-2 border-amber-200 shadow-inner bg-amber-50/50 p-1">
-                    <img id="finalCollageImg" class="w-full h-auto rounded-xl shadow-xs select-auto" alt="おうちフォトハント結果画像">
+                    <img id="finalCollageImg" class="w-full h-auto rounded-xl shadow-xs select-auto" alt="どこどこ？フォトハント結果画像">
                 </div>
 
                 <!-- Action Buttons: Download, Open in New Tab & Web Share -->
@@ -622,14 +622,14 @@
         // GAME STATE & CONFIGURATION
         // =========================================================================
         const IDEAS = [
-            "「リモコンのボタンのドアップ」を撮ってみよう！",
-            "「冷蔵庫のマグネットやシール」を斜めからパシャリ！",
-            "「椅子の脚やテーブルの裏側」など普段見ないアングル！",
-            "「観葉植物やぬいぐるみの目線」で部屋を撮ってみよう！",
-            "「蛇口やドアノブのキラッと光る部分」のアップ！",
-            "「本棚の背表紙の一部」だけをアップで撮影！",
-            "「床の模様やカーペットの端っこ」をギリギリまで近づいて！",
-            "「時計の針や家電のランプ」を真横から撮ってみよう！"
+            "「看板やポスターの文字の一部」をドアップでパシャリ！",
+            "「木の幹・壁・床の模様」をギリギリまで近づいて撮ろう！",
+            "「ベンチや椅子の脚」など普段見ないアングルから撮影！",
+            "「小人の目線（低い位置）」から見上げて撮ってみよう！",
+            "「ドアノブ・手すり・遊具のネジ」などキラッと光る部分のアップ！",
+            "「時計・ボタン・マークの一部」だけをズームしてパシャリ！",
+            "「影（シルエット）や光が当たっている場所」を斜めから撮影！",
+            "「カラフルな色やしましま模様」を画面いっぱいに撮ってみよう！"
         ];
 
         const state = {
@@ -1455,7 +1455,7 @@
             ctx.fillStyle = '#FFFFFF';
             ctx.textAlign = 'center';
             ctx.font = '900 44px "Zen Maru Gothic", sans-serif';
-            ctx.fillText('どこだ？おうちフォトハント 結果発表！', W / 2, 114);
+            ctx.fillText('どこどこ？フォトハント 結果発表！', W / 2, 114);
 
             // Player Names Line (if provided)
             const qName = state.questionerName || '出題者';
@@ -1576,7 +1576,7 @@
             ctx.fillStyle = '#64748B';
             ctx.textAlign = 'center';
             ctx.font = '700 22px "Zen Maru Gothic", sans-serif';
-            ctx.fillText('どこだ？おうちフォトハント  -  おうちカメラ宝探し', W / 2, H - 48);
+            ctx.fillText('どこどこ？フォトハント  -  カメラ宝探しゲーム', W / 2, H - 48);
 
             // Build timestamped filename: ouchi_photo_hunt_YYYYMMDD_HHMM.png
             const pad2 = (n) => String(n).padStart(2, '0');
@@ -1709,8 +1709,8 @@
             const file = new File([blob], state.finalCollageFilename, { type: 'image/png' });
             try {
                 await navigator.share({
-                    title: 'どこだ？おうちフォトハント 結果発表！',
-                    text: 'おうちでカメラ宝探しを遊んだよ！',
+                    title: 'どこどこ？フォトハント 結果発表！',
+                    text: 'どこどこ？フォトハントで遊んだよ！',
                     files: [file]
                 });
             } catch (err) {
